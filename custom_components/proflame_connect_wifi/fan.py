@@ -32,8 +32,8 @@ class ProflameFan(ProflameEntity, FanEntity):
 
     _attr_supported_features = (
         FanEntityFeature.SET_SPEED
-        | FanEntityFeature.TURN_ON
-        | FanEntityFeature.TURN_OFF
+        | getattr(FanEntityFeature, "TURN_ON", 0)
+        | getattr(FanEntityFeature, "TURN_OFF", 0)
     )
     _attr_speed_count = MAX_FAN_SPEED
 

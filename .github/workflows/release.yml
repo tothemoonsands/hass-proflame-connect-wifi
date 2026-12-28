@@ -6,10 +6,17 @@ on:
     branches:
       - main
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
+  lint:
+    uses: ./.github/workflows/lint.yml
+  validate:
+    uses: ./.github/workflows/validate.yaml
   release:
+    needs: [lint, validate]
+    if: github.ref == 'refs/heads/main'
     name: Release
     runs-on: "ubuntu-latest"
     permissions:
@@ -17,6 +24,8 @@ jobs:
     steps:
       - name: Checkout the repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - name: Semantic Release
         id: semantic_release
         uses: cycjimmy/semantic-release-action@v4
@@ -45,7 +54,7 @@ jobs:
           zip proflame_connect_wifi.zip -r ./
       - name: Create Release
         if: steps.semantic_release.outputs.new_release_published == 'true'
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ steps.semantic_release.outputs.new_release_git_tag }}
           name: Release ${{ steps.semantic_release.outputs.new_release_git_tag }}

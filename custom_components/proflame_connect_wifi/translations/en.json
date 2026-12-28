@@ -44,6 +44,9 @@
     "number": {
       "burner": {
         "name": "Flame height"
+      },
+      "fan_speed": {
+        "name": "Fan speed"
       }
     },
     "switch": {

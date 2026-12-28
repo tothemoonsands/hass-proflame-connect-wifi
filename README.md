@@ -1,4 +1,4 @@
-# Integration Blueprint
+# Proflame Connect WiFi
 
 [![GitHub Release][releases-shield]][releases]
 [![GitHub Activity][commits-shield]][commits]
@@ -10,15 +10,15 @@
 [![Discord][discord-shield]][discord]
 [![Community Forum][forum-shield]][forum]
 
-_Integration to integrate with [integration_blueprint][integration_blueprint]._
+Control a Proflame fireplace from Home Assistant over your local network.
 
-**This integration will set up the following platforms.**
+The **Fan speed** slider sets the same fan as the percentage control. Choose
+**0** to turn the fan off or **1–6** to select a speed. Both controls follow
+the speed reported by the fireplace. The separate **Flame height** slider
+controls the burner.
 
-Platform | Description
--- | --
-`binary_sensor` | Show something `True` or `False`.
-`sensor` | Show info from blueprint API.
-`switch` | Switch something `True` or `False`.
+Other controls include fireplace power, climate presets, the dimmable light
+and the split-flow burner switch.
 
 ## Installation
 
@@ -38,6 +38,14 @@ Platform | Description
 
 Temperature units use Home Assistant's shared constants, so startup does not
 depend on the climate component re-exporting `UnitOfTemperature`.
+
+## Automated checks
+
+Pull requests to `main` and releases run Ruff, the unit suite, Hassfest and
+HACS validation. A separate Python 3.14 job imports every integration module
+and tests the fan controls with Home Assistant 2026.11.0. Pushes to `main`
+and manual Release runs must pass all checks before semantic-release runs.
+Validate also runs daily. Lint and Validate can each be run manually.
 
 ## Connection recovery
 
