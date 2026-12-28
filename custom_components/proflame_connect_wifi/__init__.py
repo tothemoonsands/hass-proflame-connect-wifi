@@ -4,10 +4,13 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry, ConfigType
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import config_validation as cv
 
 from .client import ProflameClient
 from .const import DOMAIN, PROFLAME_CLIENT, PROFLAME_COORDINATOR
 from .coordinator import ProflameDataCoordinator
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 PLATFORMS: list[Platform] = [
     Platform.CLIMATE,
